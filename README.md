@@ -1,4 +1,4 @@
-# Knowledge Engine
+# Context Engine
 
 Upload your internal PDFs once, then ask questions in plain language and get answers with links back to the exact source.
 
