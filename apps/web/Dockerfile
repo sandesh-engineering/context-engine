@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 RUN npm install -g pnpm@11.25.0 turbo@2.10.12
 # No git hooks inside images (husky runs from the root "prepare" script).
 ENV HUSKY=0
@@ -26,7 +26,7 @@ ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
 # Builds @repo/api (compiled to dist/) first via "^build", then web.
 RUN turbo run build --filter=web
 
-FROM node:24-alpine AS runner
+FROM node:26-alpine AS runner
 RUN npm install -g pnpm@11.25.0
 WORKDIR /app
 ENV NODE_ENV=production

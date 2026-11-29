@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # One Dockerfile, two images:  --target api  (HTTP server)  |  --target worker  (SQS pollers)
 
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 RUN npm install -g pnpm@11.25.0 turbo@2.10.12
 # No git hooks inside images (husky runs from the root "prepare" script).
 ENV HUSKY=0
@@ -21,7 +21,7 @@ COPY --from=pruner /app/out/full/ .
 # Builds workspace dependencies first (turbo.json "^build"), then backend.
 RUN turbo run build --filter=backend
 
-FROM node:24-alpine AS runtime
+FROM node:26-alpine AS runtime
 RUN npm install -g pnpm@11.25.0
 WORKDIR /app
 ENV NODE_ENV=production
