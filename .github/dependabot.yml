@@ -24,11 +24,11 @@ updates:
 
   # npm packages of the pnpm workspace. Minor + patch updates come as one PR per week;
   # major updates (possible breaking changes) get their own PRs.
-  - package-ecosystem: npm
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+  # - package-ecosystem: npm
+  #   directory: /
+  #   schedule:
+  #     interval: weekly
+  #   open-pull-requests-limit: 5
+  #   groups:
+  #     minor-and-patch:
+  #       update-types: [minor, patch]
