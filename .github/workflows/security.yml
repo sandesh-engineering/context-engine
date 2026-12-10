@@ -17,7 +17,7 @@ jobs:
     env:
       GITLEAKS_VERSION: 8.25.1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history, not just the latest commit
 
@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 10
     container: semgrep/semgrep:1.100.0 # official image, Semgrep preinstalled
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # --severity ERROR: only run the high-severity rules (WARNING/INFO rules are skipped entirely).
       # --error: fail on any finding. --metrics=off: send no usage data to Semgrep.
